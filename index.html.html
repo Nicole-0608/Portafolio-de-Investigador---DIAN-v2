@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portafolio de Investigadores DIAN 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D1B2A;
+    --teal: #0F6E56;
+    --teal-light: #E1F5EE;
+    --teal-mid: #1D9E75;
+    --amber: #BA7517;
+    --amber-light: #FAEEDA;
+    --coral: #993C1D;
+    --coral-light: #FAECE7;
+    --purple: #534AB7;
+    --purple-light: #EEEDFE;
+    --blue: #185FA5;
+    --blue-light: #E6F1FB;
+    --pink: #993556;
+    --pink-light: #FBEAF0;
+    --gray-light: #F5F4F0;
+    --gray-mid: #888780;
+    --text: #1A1A1A;
+    --text-muted: #5F5E5A;
+    --border: rgba(0,0,0,0.09);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: #EFEDE8; color: var(--text); padding: 2rem; }
+
+  /* ── PAGE HEADER ── */
+  .page-header { text-align: center; margin-bottom: 2.5rem; padding-bottom: 1.8rem; border-bottom: 2px solid var(--teal-mid); }
+  .cchen-badge { display: inline-block; background: var(--navy); color: white; font-size: 0.72rem; font-weight: 500; letter-spacing: 1.8px; text-transform: uppercase; padding: 0.3rem 1rem; border-radius: 20px; margin-bottom: 0.8rem; }
+  .page-header h1 { font-family: 'Playfair Display', serif; font-size: 2.3rem; color: var(--navy); letter-spacing: -0.5px; margin-bottom: 0.3rem; }
+  .page-header p { font-size: 0.95rem; color: var(--text-muted); font-weight: 300; }
+  .stats-row { display: flex; justify-content: center; gap: 2.5rem; margin-top: 1.2rem; }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--navy); line-height: 1; }
+  .stat-lbl { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 0.2rem; }
+
+  /* ── FILTER BAR ── */
+  .filter-bar { display: flex; gap: 0.45rem; flex-wrap: wrap; justify-content: center; margin-bottom: 2.2rem; }
+  .filter-btn { cursor: pointer; border: 1.5px solid var(--border); border-radius: 20px; padding: 0.32rem 0.95rem; font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 500; transition: all 0.18s; background: white; color: var(--text-muted); }
+  .filter-btn:hover, .filter-btn.active { background: var(--navy); color: white; border-color: var(--navy); }
+
+  /* ── GRID ── */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 1.5rem; }
+
+  /* ── CARD ── */
+  .card { background: white; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); display: flex; flex-direction: column; transition: transform 0.18s, box-shadow 0.18s; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(0,0,0,0.08); }
+  .card-accent { height: 5px; }
+  .accent-p2mc    { background: linear-gradient(90deg, #185FA5, #0F6E56); }
+  .accent-mets    { background: linear-gradient(90deg, #534AB7, #BA7517); }
+  .accent-cefnen  { background: linear-gradient(90deg, #993C1D, #D85A30); }
+  .accent-cinasb  { background: linear-gradient(90deg, #D4537E, #993556); }
+  .accent-ctnev   { background: linear-gradient(90deg, #0F6E56, #639922); }
+  .accent-trans   { background: linear-gradient(90deg, #0D1B2A, #534AB7); }
+
+  /* ── CARD HEADER ── */
+  .card-header { padding: 1.2rem 1.4rem 0.9rem; display: flex; align-items: flex-start; gap: 0.9rem; }
+  .avatar { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 600; flex-shrink: 0; color: white; }
+  .av-p2mc   { background: var(--blue); }
+  .av-mets   { background: var(--purple); }
+  .av-cefnen { background: var(--coral); }
+  .av-cinasb { background: #D4537E; }
+  .av-ctnev  { background: var(--teal); }
+  .av-trans  { background: var(--navy); }
+  .researcher-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--navy); line-height: 1.3; margin-bottom: 0.3rem; }
+  .badges-row { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+  .cbadge { display: inline-block; font-size: 0.68rem; font-weight: 500; letter-spacing: 0.8px; text-transform: uppercase; padding: 0.18rem 0.6rem; border-radius: 12px; }
+  .cb-p2mc   { background: var(--blue-light); color: var(--blue); }
+  .cb-mets   { background: var(--purple-light); color: var(--purple); }
+  .cb-cefnen { background: var(--coral-light); color: var(--coral); }
+  .cb-cinasb { background: var(--pink-light); color: var(--pink); }
+  .cb-ctnev  { background: var(--teal-light); color: var(--teal); }
+  .cb-trans  { background: #EDECF5; color: var(--navy); }
+
+  /* ── CARD BODY ── */
+  .card-body { padding: 0 1.4rem 1.1rem; flex: 1; display: flex; flex-direction: column; gap: 0.95rem; }
+  .section-label { font-size: 0.65rem; font-weight: 500; text-transform: uppercase; letter-spacing: 1.3px; color: var(--text-muted); margin-bottom: 0.4rem; }
+
+  /* tags */
+  .tags-row { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  .tag { font-size: 0.73rem; font-weight: 400; padding: 0.2rem 0.6rem; border-radius: 20px; border: 1px solid; }
+  .t-plasma    { background: #EBF3FB; color: #185FA5; border-color: #B5D4F4; }
+  .t-mat       { background: #EEF0FD; color: #3C3489; border-color: #CECBF6; }
+  .t-nuc       { background: var(--coral-light); color: var(--coral); border-color: #F5C4B3; }
+  .t-min       { background: var(--amber-light); color: var(--amber); border-color: #FAC775; }
+  .t-salud     { background: var(--pink-light); color: var(--pink); border-color: #F4C0D1; }
+  .t-eco       { background: var(--teal-light); color: var(--teal); border-color: #9FE1CB; }
+  .keyword { font-size: 0.69rem; background: #F0EDE8; color: var(--text-muted); padding: 0.18rem 0.52rem; border-radius: 6px; }
+
+  /* proyectos */
+  .proyectos-list { display: flex; flex-direction: column; gap: 0.5rem; }
+  .proy { background: var(--gray-light); border-radius: 9px; padding: 0.65rem 0.85rem; border-left: 3px solid; }
+  .proy-titulo { font-size: 0.8rem; font-weight: 500; color: var(--navy); line-height: 1.4; margin-bottom: 0.28rem; }
+  .proy-meta { display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center; }
+  .pmeta { font-size: 0.66rem; color: var(--text-muted); display: flex; align-items: center; gap: 0.22rem; }
+  .dot { width: 5px; height: 5px; border-radius: 50%; display: inline-block; }
+
+  /* publicaciones */
+  .pubs-list { display: flex; flex-direction: column; gap: 0.45rem; }
+  .pub { border-radius: 9px; padding: 0.6rem 0.85rem; border: 1px solid; }
+  .pub-titulo { font-size: 0.78rem; font-weight: 500; color: var(--navy); line-height: 1.4; margin-bottom: 0.25rem; }
+  .pub-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+  .pub-revista { font-size: 0.67rem; color: var(--text-muted); font-style: italic; }
+  .pub-doi { font-size: 0.67rem; color: var(--blue); text-decoration: none; }
+  .pub-doi:hover { text-decoration: underline; }
+  .qbadge { font-size: 0.63rem; font-weight: 500; padding: 0.12rem 0.45rem; border-radius: 8px; }
+  .q1 { background: #E1F5EE; color: var(--teal); }
+  .q2 { background: var(--blue-light); color: var(--blue); }
+  .q3 { background: var(--amber-light); color: var(--amber); }
+
+  /* footer */
+  .card-footer { padding: 0.75rem 1.4rem; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+  .footer-chips { display: flex; gap: 0.45rem; align-items: center; flex-wrap: wrap; }
+  .fchip { font-size: 0.7rem; padding: 0.18rem 0.6rem; border-radius: 10px; font-weight: 500; }
+  .fc-green { background: #E1F5EE; color: var(--teal); }
+  .fc-blue  { background: var(--blue-light); color: var(--blue); }
+  .fc-gray  { background: var(--gray-light); color: var(--text-muted); }
+
+  /* tabs */
+  .tabs { display: flex; border-bottom: 1px solid var(--border); margin-bottom: 0.8rem; gap: 0; }
+  .tab-btn { cursor: pointer; background: none; border: none; padding: 0.45rem 0.85rem; font-family: 'DM Sans', sans-serif; font-size: 0.74rem; font-weight: 500; color: var(--text-muted); border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all 0.15s; }
+  .tab-btn.active { color: var(--navy); border-bottom-color: var(--navy); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .hidden { display: none !important; }
+
+  footer-note { display: block; text-align:center; margin-top:3rem; padding-top:1.5rem; border-top:1px solid var(--border); color:var(--text-muted); font-size:0.78rem; }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="cchen-badge">CCHEN · DIAN 2025</div>
+  <h1>Portafolio de Investigadores</h1>
+  <p>División de Investigación y Aplicaciones Nucleares · Proyectos vigentes &amp; Publicaciones 2025</p>
+  <div class="stats-row">
+    <div class="stat"><div class="stat-num">16</div><div class="stat-lbl">Investigadores</div></div>
+    <div class="stat"><div class="stat-num">5</div><div class="stat-lbl">Centros</div></div>
+    <div class="stat"><div class="stat-num">25</div><div class="stat-lbl">Publicaciones 2025</div></div>
+    <div class="stat"><div class="stat-num">24</div><div class="stat-lbl">Q1–Q2</div></div>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filterCards('all',this)">Todos</button>
+  <button class="filter-btn" onclick="filterCards('P2mc',this)">P2mc</button>
+  <button class="filter-btn" onclick="filterCards('METS',this)">METS</button>
+  <button class="filter-btn" onclick="filterCards('CEFNEN',this)">CEFNEN</button>
+  <button class="filter-btn" onclick="filterCards('CINASB',this)">CINASB</button>
+  <button class="filter-btn" onclick="filterCards('CTNEV',this)">CTNEV</button>
+  <button class="filter-btn" onclick="filterCards('plasma',this)">Física de plasma</button>
+  <button class="filter-btn" onclick="filterCards('materiales',this)">Materiales</button>
+  <button class="filter-btn" onclick="filterCards('nuclear',this)">Física nuclear</button>
+  <button class="filter-btn" onclick="filterCards('salud',this)">Salud</button>
+  <button class="filter-btn" onclick="filterCards('mineria',this)">Minería</button>
+  <button class="filter-btn" onclick="filterCards('ecosistemas',this)">Ecosistemas</button>
+</div>
+
+<div class="grid" id="card-grid">
+
+<!-- ═══════════════════════════════════════════════════
+     SERGIO DAVIS  — P2mc
+═══════════════════════════════════════════════════ -->
+<div class="card" data-centro="P2mc" data-ambitos="plasma">
+  <div class="card-accent accent-p2mc"></div>
+  <div class="card-header">
+    <div class="avatar av-p2mc">SD</div>
+    <div>
+      <div class="researcher-name">Dr. Sergio Davis</div>
+      <div class="badges-row"><span class="cbadge cb-p2mc">P2mc</span></div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div>
+      <div class="section-label">Líneas de investigación</div>
+      <div class="tags-row">
+        <span class="tag t-plasma">Física de plasma</span>
+        <span class="tag t-plasma">Mecánica estadística</span>
+        <span class="tag t-plasma">Inferencia bayesiana</span>
+      </div>
+    </div>
+    <div>
+      <div class="section-label">Palabras clave</div>
+      <div class="tags-row">
+        <span class="keyword">superestadística</span><span class="keyword">sistemas complejos</span><span class="keyword">Monte Carlo</span><span class="keyword">termodinámica</span><span class="keyword">teoría cuántica</span>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(this,'proy-sd')">Proyectos</button>
+      <button class="tab-btn" onclick="switchTab(this,'pub-sd')">Publicaciones 2025 <span class="qbadge q1" style="margin-left:4px">3</span></button>
+    </div>
+    <div id="proy-sd" class="tab-panel active">
+      <div class="proyectos-list">
+        <div class="proy" style="border-color:var(--blue)">
+          <div class="proy-titulo">Mecánica estadística Bayesiana: sistemas fuera del equilibrio con interacciones de largo alcance</div>
+          <div class="proy-meta"><span class="pmeta"><span class="dot" style="background:var(--blue)"></span>Fondecyt Regular 2022</span><span class="pmeta">2022 – 2026</span></div>
+        </div>
+      </div>
+    </div>
+    <div id="pub-sd" class="tab-panel">
+      <div class="pubs-list">
+        <div class="pub" style="background:#EBF3FB;border-color:#B5D4F4">
+          <div class="pub-titulo">Superstatistics as the thermodynamic limit of driven classical systems</div>
+          <div class="pub-meta"><span class="pub-revista">Physica A</span><span class="qbadge q1">Q1</span><a class="pub-doi" href="https://doi.org/10.1016/j.physa.2025.130370" target="_blank">DOI →</a></div>
+        </div>
+        <div class="pub" style="background:#EBF3FB;border-color:#B5D4F4">
+          <div class="pub-titulo">A quantum expectation identity: Applications to statistical mechanics</div>
+          <div class="pub-meta"><span class="pub-revista">Physica A</span><span class="qbadge q1">Q1</span><a class="pub-doi" href="https://doi.org/10.1016/j.physa.2025.130402" target="_blank">DOI →</a></div>
+        </div>
+        <div class="pub" style="background:#EBF3FB;border-color:#B5D4F4">
+          <div class="pub-titulo">Microcanonical Monte Carlo simulation of opinion dynamics under mass media influence</div>
+          <div class="pub-meta"><span class="pub-revista">Physica A</span><span class="qbadge q1">Q1</span><a class="pub-doi" href="https://doi.org/10.1016/j.physa.2025.130516" target="_blank">DOI →</a></div>
+        </div>
+        <div class="pub" style="background:#EBF3FB;border-color:#B5D4F4">
+          <div class="pub-titulo">Fragile systems: A hidden-variable Bayesian framework leading to quantum theory</div>
+          <div class="pub-meta"><span class="pub-revista">Results in Physics</span><span class="qbadge q1">Q1</span><a class="pub-doi" href="https://doi.org/10.1016/j.rinp.2025.108257" target="_blank">DOI →</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-footer">
+    <div class="footer-chips"><span class="fchip fc-green">Vigente hasta 2026</span><span class="fchip fc-blue">4 publicaciones Q1</span></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     RODRIGO LÓPEZ  — P2mc
+═══════════════════════════════════════════════════ -->
+<div class="card" data-centro="P2mc" data-ambitos="plasma">
+  <div class="card-accent accent-p2mc"></div>
+  <div class="card-header">
+    <div class="avatar av-p2mc">RL</div>
+    <div>
+      <div class="researcher-name">Dr. Rodrigo López</div>
+      <div class="badges-row"><span class="cbadge cb-p2mc">P2mc</span></div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div>
+      <div class="section-label">Líneas de investigación</div>
+      <div class="tags-row">
+        <span class="tag t-plasma">Física de plasma</span><span class="tag t-plasma">Plasmas sin colisiones</span><span class="tag t-plasma">Radioastronomía solar</span>
+      </div>
+    </div>
+    <div>
+      <div class="section-label">Palabras clave</div>
+      <div class="tags-row">
+        <span class="keyword">viento solar</span><span class="keyword">turbulencia cinética</span><span class="keyword">emisiones de radio solar</span><span class="keyword">simulación PIC</span>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(this,'proy-rl')">Proyectos</button>
+      <button class="tab-btn" onclick="switchTab(this,'pub-rl')">Publicaciones 2025 <span class="qbadge q1" style="margin-left:4px">3</span></button>
+    </div>
+    <div id="proy-rl" class="tab-panel active">
+      <div class="proyectos-list">
+        <div class="proy" style="border-color:var(--blue)">
+          <div class="proy-titulo">Inestabilidades a escala cinética y turbulencia en plasmas sin colisiones</div>
+          <div class="proy-meta"><span class="pmeta"><span class="dot" style="background:var(--blue)"></span>Fondecyt Regular 2025</span><span class="pmeta">2025 – 2029</span></div>
+        </div>
+      </div>
+    </div>
+    <div id="pub-rl" class="tab-panel">
+      <div class="pubs-list">
+        <div class="pub" style="background:#EBF3FB;border-color:#B5D4F4">
+          <div class="pub-titulo">Dynamic spectra of solar radio emissions from weak-turbulence simulation</div>
+          <div class="pub-meta"><span class="pub-revista">Astronomy &amp; Astrophysics</span><span class="qbadge q1">Q1</span><a class="pub-doi" href="https://doi.org/10.1051/0004-6361/202553752" target="_blank">DOI →</a></div>
+        </div>
+        <div class="pub" style="background:#EBF3FB;border-color:#B5D4F4">
+          <div class="pub-titulo">Extended Scenarios for Solar Radio Emissions With Downshifted Electron Beam Plasma Excitations</div>
+          <div class="pub-meta"><span class="pub-revista">JGR: Space Physics</span><span class="qbadge q1">Q1</span><a class="pub-doi" href="https://doi.org/10.1029/2024JA033597" target="_blank">DOI →</a></div>
+        </div>
+        <div class="pub" style="background:#EBF3FB;border-color:#B5D4F4">
+          <div class="pub-titulo">Heat-flux Instabilities of Regularized Kappa Distributed Strahl Electrons Resolved with ALPS</div>
+          <div class="pub-meta"><span class="pub-revista">Astrophysical Journal</span><span class="qbadge q1">Q1</span><a class="pub-doi" href="https://doi.org/10.3847/1538-4357/ade0c0" target="_blank">DOI →</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-footer">
+    <div class="footer-chips"><span class="fchip fc-green">Vigente hasta 2029</span><span class="fchip fc-blue">3 publicaciones Q1</span></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     CRISTIAN PAVEZ  — P2mc
+═══════════════════════════════════════════════════ -->
+<div class="card" data-centro="P2mc" data-ambitos="plasma">
+  <div class="card-accent accent-p2mc"></div>
+  <div class="card-header">
+    <div class="avatar av-p2mc">CP</div>
+    <div>
+      <div class="researcher-name">Dr. Cristian Pavez</div>
+      <div class="badges-row"><span class="cbadge cb-p2mc">P2mc</span></div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div>
+      <div class="section-label">Líneas de investigación</div>
+      <div class="tags-row">
+        <span class="tag t-plasma">Física de plasma</span><span class="tag t-plasma">Dispositivos Plasma Focus</span><span class="tag t-plasma">Fusión nuclear</span>
+      </div>
+    </div>
+    <div>
+      <div class="section-label">Palabras clave</div>
+      <div class="tags-row">
+        <span class="keyword">plasma focus</span><span class="keyword">neutrones de fusión</span><span class="keyword">pinch</span><span class="keyword">rayos X pulsados</span>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(this,'proy-cp')">Proyectos</button>
+      <button class="tab-btn" onclick="switchTab(this,'pub-cp')">Publicaciones 2025</button>
+    </div>
+    <div id="proy-cp" class="tab-panel active">
+      <div class="proyectos-list">
+        <div class="proy" style="border-color:var(--blue)">
+          <div class="proy-titulo">Dinámica axial de plasmas de fusión en descarga Plasma Foco de baja energía</div>
+          <div class="proy-meta"><span class="pmeta"><span class="dot" style="background:var(--blue)"></span>Fondecyt Regular 2025</span><span class="pmeta">2025 – 2029</span></div>
+        </div>
+        <div class="proy" style="border-color:#B5D4F4">
+          <div class="proy-titulo">Investigación fundamental en dispositivos Plasma Focus de baja energía en alta emisión de neutrones</div>
+          <div class="proy-meta"><span class="pmeta"><span class="dot" style="background:#B5D4F4"></span>Fondecyt Regular 2021</span><span class="pmeta">2021 – 2025</span></div>
+        </div>
+      </div>
+    </div>
+    <div id="pub-cp" class="tab-panel">
+      <div style="font-size:0.8rem;color:var(--text-muted);padding:0.5rem 0;">Sin publicaciones registradas en el reporte 2025. Los resultados se encuentran en proceso de preparación.</div>
+    </div>
+  </div>
+  <div class="card-footer">
+    <div class="footer-chips"><span class="fchip fc-green">Vigente hasta 2029</span><span class="fchip fc-gray">2 proyectos activos</span></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     BISWAJIT BORA  — P2mc
+═══════════════════════════════════════════════════ -->
+<div class="card" data-centro="P2mc" data-ambitos="plasma materiales">
+  <div class="card-accent accent-p2mc"></div>
+  <div class="card-header">
+    <div class="avatar av-p2mc">BB</div>
+    <div>
+      <div class="researcher-name">Dr. Biswajit Bora</div>
+      <div class="badges-row"><span class="cbadge cb-p2mc">P2mc</span></div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div>
+      <div class="section-label">Líneas de investigación</div>
+      <div class="tags-row">
+        <span class="tag t-plasma">Física de plasma</span><span class="tag t-mat">Nanopartículas</span><span class="tag t-plasma">Plasma térmico</span>
+      </div>
+    </div>
+    <div>
+      <div class="section-label">Palabras clave</div>
+      <div class="tags-row">
+        <span class="keyword">nanopartículas de litio</span><span class="keyword">plasma supersónico</span><span class="keyword">almacenamiento de energía</span>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(this,'proy-bb')">Proyectos</button>
+      <button class="tab-btn" onclick="switchTab(this,'pub-bb')">Publicaciones 2025</button>
+    </div>
+    <div id="proy-bb" class="tab-panel active">
+      <div class="proyectos-list">
+        <div class="proy" style="border-color:var(--blue)">
+          <div class="proy-titulo">Síntesis de nanopartículas de litio mediante expansión de plasma térmico supersónico helicoidal</div>
+          <div class="proy-meta"><span class="pmeta"><span class="dot" style="background:var(--blue)"></span>Fondecyt Regular 2023</span><span class="pmeta">2023 – 2027</span></div>
+        </div>
+      </div>
+    </div>
+    <div id="pub-bb" class="tab-panel">
+      <div style="font-size:0.8rem;color:var(--text-muted);padding:0.5rem 0;">Sin publicaciones registradas en el reporte 2025. Resultados en preparación.</div>
+    </div>
+  </div>
+  <div class="card-footer"><div class="footer-chips"><span class="fchip fc-green">Vigente hasta 2027</span></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     JALAJ JAIN  — P2mc
+═══════════════════════════════════════════════════ -->
+<div class="card" data-centro="P2mc" data-ambitos="plasma">
+  <div class="card-accent accent-p2mc"></div>
+  <div class="card-header">
+    <div class="avatar av-p2mc">JJ</div>
+    <div>
+      <div class="researcher-name">Dr. Jalaj Jain</div>
+      <div class="badges-row"><span class="cbadge cb-p2mc">P2mc</span></div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div>
+      <div class="section-label">Líneas de investigación</div>
+      <div class="tags-row">
+        <span class="tag t-plasma">Radiación pulsada</span><span class="tag t-plasma">Dispositivos Plasma Focus</span><span class="tag t-plasma">Radiobiología</span>
+      </div>
+    </div>
+    <div>
+      <div class="section-label">Palabras clave</div>
+      <div class="tags-row">
+        <span class="keyword">fuente de radiación</span><span class="keyword">nanosegundos</span><span class="keyword">ITER/DEMO</span><span class="keyword">deposición materiales</span>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(this,'proy-jj')">Proyectos</button>
+      <button class="tab-btn" onclick="switchTab(this,'pub-jj')">Publicaciones 2025</button>
+    </div>
+    <div id="proy-jj" class="tab-panel active">
+      <div class="proyectos-list">
+        <div class="proy" style="border-color:var(--blue)">
+          <div class="proy-titulo">Fuente de radiación pulsada de nanosegundos basada en dispositivo Plasma Focus (~5 kJ)</div>
+          <div class="proy-meta"><span class="pmeta"><span class="dot" style="background:var(--blue)"></span>Fondecyt Iniciación 2023</span><span class="pmeta">2023 – 2026</span></div>
+        </div>
+      </div>
+    </div>
+    <div id="pub-jj" class="tab-panel">
+      <div style="font-size:0.8rem;color:var(--text-muted);padding:0.5rem 0;">Sin publicaciones registradas en el reporte 2025.</div>
+    </div>
+  </div>
+  <div class="card-footer"><div class="footer-chips"><span class="fchip fc-green">Vigente hasta 2026</span></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     JOSÉ MORENO  — P2mc
+═══════════════════════════════════════════════════ -->
+<div class="card" data-centro="P2mc" data-ambitos="plasma salud">
+  <div class="card-accent accent-p2mc"></div>
+  <div class="card-header">
+    <div class="avatar av-p2mc">JM</div>
+    <div>
+      <div class="researcher-name">Dr. José Moreno</div>
+      <div class="badges-row"><span class="cbadge cb-p2mc">P2mc</span></div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div>
+      <div class="section-label">Líneas de investigación</div>
+      <div class="tags-row">
+        <span class="tag t-plasma">Física de plasma</span><span class="tag t-salud">Radiobiología</span><span class="tag t-salud">Daño al ADN</span>
+      </div>
+    </div>
+    <div>
+      <div class="section-label">Palabras clave</div>
+      <div class="tags-row">
+        <span class="keyword">ADN</span><span class="keyword">aberraciones cromosómicas</span><span class="keyword">linfocitos</span><span class="keyword">dosimetría citogenética</span>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(this,'proy-jmo')">Proyectos</button>
+      <button class="tab-btn" onclick="switchTab(this,'pub-jmo')">Publicaciones 2025</button>
+    </div>
+    <div id="proy-jmo" class="tab-panel active">
+      <div class="proyectos-list">
+        <div class="proy" style="border-color:var(--blue)">
+          <div class="proy-titulo">Plasma Focus como fuente de radiación pulsada: inducción y reparación del daño al ADN</div>
+          <div class="proy-meta"><span class="pmeta"><span class="dot" style="background:var(--blue)"></span>Fondecyt Regular 2024</span><span class="pmeta">2024 – 2028</span></div>
+        </div>
+      </div>
+    </div>
+    <div id="pub-jmo" class="tab-panel">
+      <div style="font-size:0.8rem;color:var(--text-muted);padding:0.5rem 0;">Sin publicaciones registradas en el reporte 2025.</div>
+    </div>
+  </div>
+  <div class="card-footer"><div class="footer-chips"><span class="fchip fc-green">Vigente hasta 2028</span></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     LEOPOLDO SOTO  — Transversal
+═══════════════════════════════════════════════════ -->
+<div class="card" data-centro="P2mc transversal" data-ambitos="plasma salud">
+  <div class="card-accent accent-trans"></div>
+  <div class="card-header">
+    <div class="avatar av-trans">LS</div>
+    <div>
+      <div class="researcher-name">Dr. Leopoldo Soto</div>
+      <div class="badges-row"><span class="cbadge cb-trans">Transversal DIAN</span></div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div>
+      <div class="section-label">Líneas de investigación</div>
+      <div class="tags-row">
+        <span class="tag t-plasma">Física de plasma</span><span class="tag t-salud">Imagenología molecular</span><span class="tag t-plasma">Propulsión espacial</span>
+      </div>
+    </div>
+    <div>
+      <div class="section-label">Palabras clave</div>
+      <div class="tags-row">
+        <span class="keyword">PET/SPECT</span><span class="keyword">radioisótopos</span><span class="keyword">CubeSat</span><span class="keyword">propulsión plasma</span>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(this,'proy-ls')">Proyectos</button>
+      <button class="tab-btn" onclick="switchTab(this,'pub-ls')">Publicaciones 2025</button>
+    </div>
+    <div id="proy-ls" class="tab-panel active">
+      <div class="proyectos-list">
+        <div class="proy" style="border-color:var(--navy)">
+          <div class="proy-titulo">P-MICE: Centro Público de Imagenología Molecular PET/SPECT — CCHEN</div>
+          <div class="proy-meta"><span class="pmeta"><span class="dot" style="background:var(--navy)"></span>Fondequip Mayor 2024</span><span class="pmeta">2024 – 2028</span></div>
+        </div>
+        <div class="proy" style="border-color:#888">
+          <div class="proy-titulo">Propulsor de plasma miniaturizado para nanosatélites CubeSat</div>
+          <div class="proy-meta"><span class="pmeta"><span class="dot" style="background:#888"></span>Fondecyt Regular 2021</span><span class="pmeta">2021 – 2025</span></div>
+        </div>
+      </div>
+    </div>
+    <div id="pub-ls" class="tab-panel">
+      <div style="font-size:0.8rem;color:var(--text-muted);padding:0.5rem 0;">Sin publicaciones registradas en el reporte 2025.</div>
+    </div>
+  </div>
+  <div class="card-footer"><div class="footer-chips"><span class="fchip fc-green">Vigente hasta 2028</span><span class="fchip fc-gray">2 proyectos</span></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     JULIO URZÚA  — METS
+═══════════════════════════════════════════════════ -->
+<div class="card" data-centro="METS" data-ambitos="mineria materiales">
+  <div class="card-accent accent-mets"></div>
+  <div class="card-header">
+    <div class="avatar av-mets">JU</div>
+    <div>
+      <div class="researcher-name">Dr. Julio Urzúa</div>
+      <div class="badges-row"><span class="cbadge cb-mets">METS</span></div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div>
+      <div class="section-label">Líneas de investigación</div>
+      <div class="tags-row">
+        <span class="tag t-min">Minería</span><span class="tag t-min">Litio &amp; Salmueras</span><span class="tag t-mat">Líquidos iónicos</span>
+      </div>
+    </div>
+    <div>
+      <div class="section-label">Palabras clave</div>
+      <div class="tags-row">
+        <span class="keyword">salmuera de litio</span><span class="keyword">Salar de Atacama</span><span class="keyword">extracción selectiva</span><span class="keyword">electromovilidad</span>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(this,'proy-ju')">Proyectos</button>
+      <button class="tab-btn" onclick="switchTab(this,'pub-ju')">Publicaciones 2025 <span class="qbadge q1" style="margin-left:4px">3</span></button>
+    </div>
+    <div id="proy-ju" class="tab-panel active">
+      <div class="proyectos-list">
+        <div class="proy" style="border-color:var(--amber)">
+          <div class="proy-titulo">Modernización tecnológica para purificación de salmueras de litio</div>
+          <div class="proy-meta"><span class="pmeta"><span class="dot" style="background:var(--amber)"></span>Fondef TA-ANID 2024</span><span class="pmeta">2024 – 2028</span></div>
+        </div>
+        <div class="proy" style="border-color:#FAC775">
+          <div class="proy-titulo">Extracción simultánea de Mg y B para salmueras de litio de alta pureza</div>
+          <div class="proy-meta"><span class="pmeta"><span class="dot" style="background:#FAC775"></span>Fondecyt Iniciación 2022</span><span class="pmeta">2022 – 2025</span></div>
+        </div>
+      </div>
+    </div>
+    <div id="pub-ju" class="tab-panel">
+      <div class="pubs-list">
+        <div class="pub" style="background:#EEF0FD;border-color:#CECBF6">
+          <div class="pub-titulo">Effective One-Component Organocatalysts for Eco-Friendly Production of Cyclic Carbonates</div>
+          <div class="pub-meta"><span class="pub-revista">Reactions</span><span class="qbadge q3">Q3</span><a class="pub-doi" href="https://doi.org/10.3390/reactions6010008" target="_blank">DOI →</a></div>
+        </div>
+        <div class="pub" style="background:#EEF0FD;border-color:#CECBF6">
+          <div class="pub-titulo">Exploration of Lithium Brine Purification via Simultaneous Extraction of Mg and B Using Novel Ionic Liquids</div>
+          <div class="pub-meta"><span class="pub-revista">J. of Molecular Liquids</span><span class="qbadge q1">Q1</span><a class="pub-doi" href="https://doi.org/10.1016/j.molliq.2025.127193" target="_blank">DOI →</a></div>
+        </div>
+        <div class="pub" style="background:#EEF0FD;border-color:#CECBF6">
+          <div class="pub-titulo">Purification of Lithium Brines: Optimizing Simultaneous Mg and B Extraction Using Statistical Experimental Design</div>
+          <div class="pub-meta"><span class="pub-revista">Chem. Eng. Research &amp; Design</span><span class="qbadge q2">Q2</span><a class="pub-doi" href="https://doi.org/10.1016/j.cherd.2025.06.011" target="_blank">DOI →</a></div>
+        </div>
+        <div class="pub" style="background:#EEF0FD;border-color:#CECBF6">
+          <div class="pub-titulo">Lanthanide Bioadsorption by extremophile Exiguobacterium sp. using microbial extracellular polysaccharides</div>
+          <div class="pub-meta"><span class="pub-revista">Frontiers in Microbiology</span><span class="qbadge q1">Q1</span><a class="pub-doi" href="https://doi.org/10.3389/fmicb.2025.1575677" target="_blank">DOI →</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-footer"><div class="footer-chips"><span class="fchip fc-green">Vigente hasta 2028</span><span class="fchip fc-blue">4 publicaciones</span></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     NICOLE PARRA  — METS
+═══════════════════════════════════════════════════ -->
+<div class="card" data-centro="METS" data-ambitos="materiales salud">
+  <div class="card-accent accent-mets"></div>
+  <div class="card-header">
+    <div class="avatar av-mets">NP</div>
+    <div>
+      <div class="researcher-name">Dra. Nicole Parra</div>
+      <div class="badges-row"><span class="cbadge cb-mets">METS</span></div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div>
+      <div class="section-label">Líneas de investigación</div>
+      <div class="tags-row">
+        <span class="tag t-mat">Nanomateriales 2D</span><span class="tag t-salud">Nanoterapia</span><span class="tag t-salud">Oncología</span>
+      </div>
+    </div>
+    <div>
+      <div class="section-label">Palabras clave</div>
+      <div class="tags-row">
+        <span class="keyword">MXene</span><span class="keyword">nanomedicina</span><span class="keyword">cáncer</span><span class="keyword">fototermia</span><span class="keyword">β-amiloide</span>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(this,'proy-np')">Proyectos</button>
+      <button class="tab-btn" onclick="switchTab(this,'pub-np')">Publicaciones 2025 <span class="qbadge q1" style="margin-left:4px">2</span></button>
+    </div>
+    <div id="proy-np" class="tab-panel active">
+      <div class="proyectos-list">
+        <div class="proy" style="border-color:var(--purple)">
+          <div class="proy-titulo">Nanosistema Nb₂C MXene para aplicaciones antitumorales quimio-fototérmicas</div>
+          <div class="proy-meta"><span class="pmeta"><span class="dot" style="background:var(--purple)"></span>Fondecyt Iniciación 2024</span><span class="pmeta">2024 – 2027</span></div>
+        </div>
+      </div>
+    </div>
+    <div id="pub-np" class="tab-panel">
+      <div class="pubs-list">
+        <div class="pub" style="background:#EEF0FD;border-color:#CECBF6">
+          <div class="pub-titulo">Exploration of Lithium Brine Purification via Simultaneous Extraction of Mg and B Using Novel Ionic Liquids</div>
+          <div class="pub-meta"><span class="pub-revista">J. of Molecular Liquids</span><span class="qbadge q1">Q1</span><a class="pub-doi" href="https://doi.org/10.1016/j.molliq.2025.127193" target="_blank">DOI →</a></div>
+        </div>
+        <div class="pub" style="background:#EEF0FD;border-color:#CECBF6">
+          <div class="pub-titulo">Silica-coated gold nanorods conjugated with CRANAD to improve detection of soluble β-amyloid species</div>
+          <div class="pub-meta"><span class="pub-revista">Colloids and Surfaces B</span><span class="qbadge q1">Q1</span><a class="pub-doi" href="https://doi.org/10.1016/j.colsurfb.2025.114660" target="_blank">DOI →</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-footer"><div class="footer-chips"><span class="fchip fc-green">Vigente hasta 2027</span><span class="fchip fc-blue">2 publicaciones Q1</span></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     MERLYS BORGES  — METS
+═══════════════════════════════════════════════════ -->
+<div class="card" data-centro="METS" data-ambitos="materiales">
+  <div class="card-accent accent-mets"></div>
+  <div class="card-header">
+    <div class="avatar av-mets">MB</div>
+    <div>
+      <div class="researcher-name">Dra. Merlys Borges</div>
+      <div class="badges-row"><span class="cbadge cb-mets">METS</span></div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div>
+      <div class="section-label">Líneas de investigación</div>
+      <div class="tags-row">
+        <span class="tag t-mat">Materiales</span><span class="tag t-mat">Perovskitas</span><span class="tag t-mat">Energía limpia</span>
+      </div>
+    </div>
+    <div>
+      <div class="section-label">Palabras clave</div>
+      <div class="tags-row">
+        <span class="keyword">SOFC</span><span class="keyword">perovskita doble</span><span class="keyword">cátodo</span><span class="keyword">transición energética</span>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(this,'proy-mb')">Proyectos</button>
+      <button class="tab-btn" onclick="switchTab(this,'pub-mb')">Publicaciones 2025 <span class="qbadge q1" style="margin-left:4px">1</span></button>
+    </div>
+    <div id="proy-mb" class="tab-panel active">
+      <div class="proyectos-list">
+        <div class="proy" style="border-color:var(--purple)">
+          <div class="proy-titulo">Perovskita laminar PrBaFe₂O₅ como cátodo para celdas de combustible de óxido sólido (SOFC)</div>
+          <div class="proy-meta"><span class="pmeta"><span class="dot" style="background:var(--purple)"></span>Fondecyt Iniciación 2025</span><span class="pmeta">2025 – 2028</span></div>
+        </div>
+      </div>
+    </div>
+    <div id="pub-mb" class="tab-panel">
+      <div class="pubs-list">
+        <div class="pub" style="background:#EEF0FD;border-color:#CECBF6">
+          <div class="pub-titulo">Exploration of Lithium Brine Purification via Simultaneous Extraction of Mg and B Using Novel Ionic Liquids</div>
+          <div class="pub-meta"><span class="pub-revista">J. of Molecular Liquids</span><span class="qbadge q1">Q1</span><a class="pub-doi" href="https://doi.org/10.1016/j.molliq.2025.127193" target="_blank">DOI →</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-footer"><div class="footer-chips"><span class="fchip fc-green">Vigente hasta 2028</span><span class="fchip fc-blue">1 publicación Q1</span></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     MARÍA JOSÉ INESTROSA  — METS
+═══════════════════════════════════════════════════ -->
+<div class="card" data-centro="METS" data-ambitos="materiales">
+  <div class="card-accent accent-mets"></div>
+  <div class="card-header">
+    <div class="avatar av-mets">MI</div>
+    <div>
+      <div class="researcher-name">Dra. María José Inestrosa</div>
+      <div class="badges-row"><span class="cbadge cb-mets">METS</span></div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div>
+      <div class="section-label">Líneas de investigación</div>
+      <div class="tags-row">
+        <span class="tag t-mat">Materiales</span><span class="tag t-mat">Caracterización nuclear</span><span class="tag t-mat">Películas delgadas</span>
+      </div>
+    </div>
+    <div>
+      <div class="section-label">Palabras clave</div>
+      <div class="tags-row">
+        <span class="keyword">Raman-AFM</span><span class="keyword">material nuclear</span><span class="keyword">TiO₂</span><span class="keyword">TERS</span><span class="keyword">nanoescala</span>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(this,'proy-mi')">Proyectos</button>
+      <button class="tab-btn" onclick="switchTab(this,'pub-mi')">Publicaciones 2025 <span class="qbadge q1" style="margin-left:4px">2</span></button>
+    </div>
+    <div id="proy-mi" class="tab-panel active">
+      <div class="proyectos-list">
+        <div class="proy" style="border-color:var(--purple)">
+          <div class="proy-titulo">Sistema Confocal Raman-AFM para análisis de material nuclear a nivel nacional</div>
+          <div class="proy-meta"><span class="pmeta"><span class="dot" style="background:var(--purple)"></span>Fondequip Mediano 2023</span><span class="pmeta">2023 – 2027</span></div>
+        </div>
+      </div>
+    </div>
+    <div id="pub-mi" class="tab-panel">
+      <div class="pubs-list">
+        <div class="pub" style="background:#EEF0FD;border-color:#CECBF6">
+          <div class="pub-titulo">Purification of Lithium Brines: Optimizing Simultaneous Mg and B Extraction Using Statistical Experimental Design</div>
+          <div class="pub-meta"><span class="pub-revista">Chem. Eng. Research &amp; Design</span><span class="qbadge q2">Q2</span><a class="pub-doi" href="https://doi.org/10.1016/j.cherd.2025.06.011" target="_blank">DOI →</a></div>
+        </div>
+        <div class="pub" style="background:#EEF0FD;border-color:#CECBF6">
+          <div class="pub-titulo">Tailoring of titanium dioxide thin film in dual radiofrequency plasma enhanced pulsed laser deposition</div>
+          <div class="pub-meta"><span class="pub-revista">Applied Surface Science</span><span class="qbadge q1">Q1</span><a class="pub-doi" href="https://doi.org/10.1002/marc.202500246" target="_blank">DOI →</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-footer"><div class="footer-chips"><span class="fchip fc-green">Vigente hasta 2027</span><span class="fchip fc-blue">2 publicaciones</span></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     FRANCISCO MOLINA  — CEFNEN
+═══════════════════════════════════════════════════ -->
+<div class="card" data-centro="CEFNEN" data-ambitos="nuclear">
+  <div class="card-accent accent-cefnen"></div>
+  <div class="card-header">
+    <div class="avatar av-cefnen">FM</div>
+    <div>
+      <div class="researcher-name">Dr. Francisco Molina</div>
+      <div class="badges-row"><span class="cbadge cb-cefnen">CEFNEN</span></div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div>
+      <div class="section-label">Líneas de investigación</div>
+      <div class="tags-row">
+        <span class="tag t-nuc">Física nuclear</span><span class="tag t-nuc">Rayos cósmicos</span><span class="tag t-nuc">Física de núcleos exóticos</span>
+      </div>
+    </div>
+    <div>
+      <div class="section-label">Palabras clave</div>
+      <div class="tags-row">
+        <span class="keyword">neutrones cósmicos</span><span class="keyword">núcleos ricos en protones</span><span class="keyword">desintegración beta</span><span class="keyword">RIKEN</span>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(this,'proy-fm')">Proyectos</button>
+      <button class="tab-btn" onclick="switchTab(this,'pub-fm')">Publicaciones 2025 <span class="qbadge q1" style="margin-left:4px">4</span></button>
+    </div>
+    <div id="proy-fm" class="tab-panel active">
+      <div class="proyectos-list">
+        <div class="proy" style="border-color:var(--coral)">
+          <div class="proy-titulo">Espectroscopía de neutrones cósmicos y variables locales a lo largo de Chile</div>
+          <div class="proy-meta"><span class="pmeta"><span class="dot" style="background:var(--coral)"></span>Fondecyt Regular 2022</span><span class="pmeta">2022 – 2026</span></div>
+        </div>
+      </div>
+    </div>
+    <div id="pub-fm" class="tab-panel">
+      <div class="pubs-list">
+        <div class="pub" style="background:var(--coral-light);border-color:#F5C4B3">
+          <div class="pub-titulo">Discovery of ⁹⁸Sn produced by projectile fragmentation of a 345-MeV/nucleon ¹²⁴Xe beam</div>
+          <div class="pub-meta"><span class="pub-revista">Prog. of Theoretical and Experimental Physics</span><span class="qbadge q1">Q1</span><a class="pub-doi" href="https://doi.org/10.1093/ptep/ptaf051" target="_blank">DOI →</a></div>
+        </div>
+        <div class="pub" style="background:var(--coral-light);border-color:#F5C4B3">
+          <div class="pub-titulo">Isospin symmetry breaking in the ⁷¹Kr and ⁷¹Br mirror systems</div>
+          <div class="pub-meta"><span class="pub-revista">Physical Review Letters</span><span class="qbadge q1">Q1</span><a class="pub-doi" href="https://doi.org/10.1103/physrevlett.134.162502" target="_blank">DOI →</a></div>
+        </div>
+        <div class="pub" style="background:var(--coral-light);border-color:#F5C4B3">
+          <div class="pub-titulo">Measurements of β-delayed proton emitters in the region of ¹⁰⁰Sn</div>
+          <div class="pub-meta"><span class="pub-revista">Physical Review C</span><span class="qbadge q1">Q1</span><a class="pub-doi" href="https://doi.org/10.1103/fqfz-rf2c" target="_blank">DOI →</a></div>
+        </div>
+        <div class="pub" style="background:var(--coral-light);border-color:#F5C4B3">
+          <div class="pub-titulo">The beta decay of Tz = −2 ⁶⁴Se and its descendants: the T=2 isobaric multiplet</div>
+          <div class="pub-meta"><span class="pub-revista">Physical Review C</span><span class="qbadge q1">Q1</span><a class="pub-doi" href="https://doi.org/10.1103/gkvv-y4w8" target="_blank">DOI →</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-footer"><div class="footer-chips"><span class="fchip fc-green">Vigente hasta 2026</span><span class="fchip fc-blue">4 publicaciones Q1</span></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     JAIME ROMERO  — CEFNEN
+═══════════════════════════════════════════════════ -->
+<div class="card" data-centro="CEFNEN" data-ambitos="nuclear">
+  <div class="card-accent accent-cefnen"></div>
+  <div class="card-header">
+    <div class="avatar av-cefnen">JR</div>
+    <div>
+      <div class="researcher-name">Dr. Jaime Romero</div>
+      <div class="badges-row"><span class="cbadge cb-cefnen">CEFNEN</span></div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div>
+      <div class="section-label">Líneas de investigación</div>
+      <div class="tags-row">
+        <span class="tag t-nuc">Física nuclear</span><span class="tag t-nuc">Simulación Monte Carlo</span><span class="tag t-nuc">Reactores nucleares</span>
+      </div>
+    </div>
+    <div>
+      <div class="section-label">Palabras clave</div>
+      <div class="tags-row">
+        <span class="keyword">Monte Carlo</span><span class="keyword">neutrones retardados</span><span class="keyword">transientes de reactor</span><span class="keyword">RECH-1</span>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(this,'proy-jr')">Proyectos</button>
+      <button class="tab-btn" onclick="switchTab(this,'pub-jr')">Publicaciones 2025</button>
+    </div>
+    <div id="proy-jr" class="tab-panel active">
+      <div class="proyectos-list">
+        <div class="proy" style="border-color:var(--coral)">
+          <div class="proy-titulo">Simulaciones Monte Carlo transientes con neutrones beta-retardados en reactor de investigación</div>
+          <div class="proy-meta"><span class="pmeta"><span class="dot" style="background:var(--coral)"></span>Fondecyt Iniciación 2024</span><span class="pmeta">2024 – 2027</span></div>
+        </div>
+      </div>
+    </div>
+    <div id="pub-jr" class="tab-panel">
+      <div style="font-size:0.8rem;color:var(--text-muted);padding:0.5rem 0;">Sin publicaciones registradas en el reporte 2025. Resultados en preparación.</div>
+    </div>
+  </div>
+  <div class="card-footer"><div class="footer-chips"><span class="fchip fc-green">Vigente hasta 2027</span></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     HÉCTOR AGUILAR  — CEFNEN/METS
+═══════════════════════════════════════════════════ -->
+<div class="card" data-centro="CEFNEN METS" data-ambitos="materiales nuclear">
+  <div class="card-accent" style="background:linear-gradient(90deg,#993C1D,#534AB7)"></div>
+  <div class="card-header">
+    <div class="avatar" style="background:linear-gradient(135deg,var(--coral),var(--purple))">HA</div>
+    <div>
+      <div class="researcher-name">Dr. Héctor Aguilar</div>
+      <div class="badges-row"><span class="cbadge cb-cefnen">CEFNEN</span><span class="cbadge cb-mets">METS</span></div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div>
+      <div class="section-label">Líneas de investigación</div>
+      <div class="tags-row">
+        <span class="tag t-mat">Materiales</span><span class="tag t-nuc">Blindaje neutrónico</span><span class="tag t-mat">Nanocompuestos</span>
+      </div>
+    </div>
+    <div>
+      <div class="section-label">Palabras clave</div>
+      <div class="tags-row">
+        <span class="keyword">gadolinio</span><span class="keyword">blindaje neutrónico</span><span class="keyword">exploración espacial</span><span class="keyword">LEO</span>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(this,'proy-ha')">Proyectos</button>
+      <button class="tab-btn" onclick="switchTab(this,'pub-ha')">Publicaciones 2025</button>
+    </div>
+    <div id="proy-ha" class="tab-panel active">
+      <div class="proyectos-list">
+        <div class="proy" style="border-color:var(--coral)">
+          <div class="proy-titulo">Nanocompuestos elastómeros con boratos de lantánidos para blindaje flexible contra neutrones</div>
+          <div class="proy-meta"><span class="pmeta"><span class="dot" style="background:var(--coral)"></span>Fondecyt Regular 2025</span><span class="pmeta">2025 – 2029</span></div>
+        </div>
+      </div>
+    </div>
+    <div id="pub-ha" class="tab-panel">
+      <div style="font-size:0.8rem;color:var(--text-muted);padding:0.5rem 0;">Sin publicaciones registradas en el reporte 2025. Proyecto iniciado en 2025.</div>
+    </div>
+  </div>
+  <div class="card-footer"><div class="footer-chips"><span class="fchip fc-green">Vigente hasta 2029</span></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     FELIPE OLATE  — CINASB
+═══════════════════════════════════════════════════ -->
+<div class="card" data-centro="CINASB" data-ambitos="salud materiales">
+  <div class="card-accent accent-cinasb"></div>
+  <div class="card-header">
+    <div class="avatar av-cinasb">FO</div>
+    <div>
+      <div class="researcher-name">Dr. Felipe Olate</div>
+      <div class="badges-row"><span class="cbadge cb-cinasb">CINASB</span></div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div>
+      <div class="section-label">Líneas de investigación</div>
+      <div class="tags-row">
+        <span class="tag t-salud">Salud</span><span class="tag t-mat">Biomateriales</span><span class="tag t-salud">Ingeniería de tejidos</span>
+      </div>
+    </div>
+    <div>
+      <div class="section-label">Palabras clave</div>
+      <div class="tags-row">
+        <span class="keyword">parche cardíaco</span><span class="keyword">biomateriales conductores</span><span class="keyword">impresión 3D</span><span class="keyword">hidrogeles</span>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(this,'proy-fo')">Proyectos</button>
+      <button class="tab-btn" onclick="switchTab(this,'pub-fo')">Publicaciones 2025 <span class="qbadge q1" style="margin-left:4px">3</span></button>
+    </div>
+    <div id="proy-fo" class="tab-panel active">
+      <div class="proyectos-list">
+        <div class="proy" style="border-color:#D4537E">
+          <div class="proy-titulo">Parches cardíacos multifuncionales con biomateriales electroconductores y células madre mesenquimales</div>
+          <div class="proy-meta"><span class="pmeta"><span class="dot" style="background:#D4537E"></span>Fondecyt Postdoctorado 2024</span><span class="pmeta">2024 – 2027</span></div>
+        </div>
+      </div>
+    </div>
+    <div id="pub-fo" class="tab-panel">
+      <div class="pubs-list">
+        <div class="pub" style="background:var(--pink-light);border-color:#F4C0D1">
+          <div class="pub-titulo">Micro-arranged ZnO particles and conductive fillers in PCL composites for piezoelectric and dielectric properties in bone tissue engineering</div>
+          <div class="pub-meta"><span class="pub-revista">Materials and Design</span><span class="qbadge q1">Q1</span><a class="pub-doi" href="https://doi.org/10.1016/j.matdes.2025.113672" target="_blank">DOI →</a></div>
+        </div>
+        <div class="pub" style="background:var(--pink-light);border-color:#F4C0D1">
+          <div class="pub-titulo">Multifunctional Electroactive 3D-printed Scaffolds with Polypyrrole-based Coatings for Biomedical Applications</div>
+          <div class="pub-meta"><span class="pub-revista">Macromolecular Rapid Communications</span><span class="qbadge q1">Q1</span><a class="pub-doi" href="https://doi.org/10.1002/marc.202500246" target="_blank">DOI →</a></div>
+        </div>
+        <div class="pub" style="background:var(--pink-light);border-color:#F4C0D1">
+          <div class="pub-titulo">Photothermally Responsive Double-Network Hydrogels with MoS₂ Nanosheets: A High-toughness Self-healing Biomaterial</div>
+          <div class="pub-meta"><span class="pub-revista">Applied Materials Today</span><span class="qbadge q1">Q1</span><a class="pub-doi" href="https://doi.org/10.1016/j.apmt.2025.102885" target="_blank">DOI →</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-footer"><div class="footer-chips"><span class="fchip fc-green">Vigente hasta 2027</span><span class="fchip fc-blue">3 publicaciones Q1</span></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     DANIEL VILLEGAS  — CTNEV
+═══════════════════════════════════════════════════ -->
+<div class="card" data-centro="CTNEV" data-ambitos="ecosistemas nuclear">
+  <div class="card-accent accent-ctnev"></div>
+  <div class="card-header">
+    <div class="avatar av-ctnev">DV</div>
+    <div>
+      <div class="researcher-name">Dr. Daniel Villegas</div>
+      <div class="badges-row"><span class="cbadge cb-ctnev">CTNEV</span></div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div>
+      <div class="section-label">Líneas de investigación</div>
+      <div class="tags-row">
+        <span class="tag t-eco">Ecosistemas</span><span class="tag t-nuc">Radioestimulación</span><span class="tag t-eco">Restauración ecológica</span>
+      </div>
+    </div>
+    <div>
+      <div class="section-label">Palabras clave</div>
+      <div class="tags-row">
+        <span class="keyword">hormesis</span><span class="keyword">radiación gamma</span><span class="keyword">estrés salino</span><span class="keyword">plantas nativas</span>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(this,'proy-dv')">Proyectos</button>
+      <button class="tab-btn" onclick="switchTab(this,'pub-dv')">Publicaciones 2025 <span class="qbadge q1" style="margin-left:4px">1</span></button>
+    </div>
+    <div id="proy-dv" class="tab-panel active">
+      <div class="proyectos-list">
+        <div class="proy" style="border-color:var(--teal)">
+          <div class="proy-titulo">Radiación ionizante para mejora de germinación en especies forestales nativas vulnerables</div>
+          <div class="proy-meta"><span class="pmeta"><span class="dot" style="background:var(--teal)"></span>Fondef IDeA I+D 2024</span><span class="pmeta">2024 – 2026</span></div>
+        </div>
+      </div>
+    </div>
+    <div id="pub-dv" class="tab-panel">
+      <div class="pubs-list">
+        <div class="pub" style="background:var(--teal-light);border-color:#9FE1CB">
+          <div class="pub-titulo">Enhancing Growth and Salinity Stress Tolerance in Arabidopsis with Low-Dose Gamma Radiation Priming through a Hormesis Approach</div>
+          <div class="pub-meta"><span class="pub-revista">Plant Stress</span><span class="qbadge q1">Q1</span><a class="pub-doi" href="https://doi.org/10.1016/j.stress.2025.100834" target="_blank">DOI →</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-footer"><div class="footer-chips"><span class="fchip fc-green">Vigente hasta 2026</span><span class="fchip fc-blue">1 publicación Q1</span></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     ADRIANA NARIO  — CTNEV
+═══════════════════════════════════════════════════ -->
+<div class="card" data-centro="CTNEV" data-ambitos="ecosistemas">
+  <div class="card-accent accent-ctnev"></div>
+  <div class="card-header">
+    <div class="avatar av-ctnev">AN</div>
+    <div>
+      <div class="researcher-name">Dra. Adriana Nario</div>
+      <div class="badges-row"><span class="cbadge cb-ctnev">CTNEV</span></div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div>
+      <div class="section-label">Líneas de investigación</div>
+      <div class="tags-row">
+        <span class="tag t-eco">Agro-ecosistemas</span><span class="tag t-eco">Trazadores isotópicos</span><span class="tag t-eco">Nutrición de plantas</span>
+      </div>
+    </div>
+    <div>
+      <div class="section-label">Palabras clave</div>
+      <div class="tags-row">
+        <span class="keyword">cesio-137</span><span class="keyword">calcio en cultivos</span><span class="keyword">boro</span><span class="keyword">radioisótopos agrícolas</span>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(this,'proy-an')">Proyectos</button>
+      <button class="tab-btn" onclick="switchTab(this,'pub-an')">Publicaciones 2025 <span class="qbadge q1" style="margin-left:4px">2</span></button>
+    </div>
+    <div id="proy-an" class="tab-panel active">
+      <div style="font-size:0.8rem;color:var(--text-muted);padding:0.5rem 0;">Investigadora con publicaciones activas en 2025. Proyectos propios no registrados en el reporte de proyectos ANID 2025.</div>
+    </div>
+    <div id="pub-an" class="tab-panel">
+      <div class="pubs-list">
+        <div class="pub" style="background:var(--teal-light);border-color:#9FE1CB">
+          <div class="pub-titulo">Calcium allocation to the tree canopy of sweet cherry fruit is hindered by boron soil deficiency</div>
+          <div class="pub-meta"><span class="pub-revista">Agronomy</span><span class="qbadge q1">Q1</span><a class="pub-doi" href="https://doi.org/10.3390/agronomy15030691" target="_blank">DOI →</a></div>
+        </div>
+        <div class="pub" style="background:var(--teal-light);border-color:#9FE1CB">
+          <div class="pub-titulo">Can we use stable ¹³³Cs to evaluate the uptake risk of the radioequivalent ¹³⁷Cs by crops?</div>
+          <div class="pub-meta"><span class="pub-revista">Science of the Total Environment</span><span class="qbadge q1">Q1</span><a class="pub-doi" href="https://doi.org/10.1016/j.apsusc.2025.163872" target="_blank">DOI →</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-footer"><div class="footer-chips"><span class="fchip fc-blue">2 publicaciones Q1</span></div></div>
+</div>
+
+</div><!-- /grid -->
+
+<footer-note style="display:block;text-align:center;margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--border);color:var(--text-muted);font-size:0.78rem;">
+  CCHEN · División de Investigación y Aplicaciones Nucleares (DIAN) · Reporte de publicaciones 2025 · Proyectos ANID vigentes
+</footer-note>
+
+<script>
+function filterCards(filter, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.card').forEach(card => {
+    if (filter === 'all') { card.classList.remove('hidden'); return; }
+    const centro  = (card.dataset.centro  || '').toLowerCase();
+    const ambitos = (card.dataset.ambitos || '').toLowerCase();
+    card.classList.toggle('hidden', !centro.includes(filter.toLowerCase()) && !ambitos.includes(filter.toLowerCase()));
+  });
+}
+function switchTab(btn, panelId) {
+  const card = btn.closest('.card-body');
+  card.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  card.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(panelId).classList.add('active');
+}
+</script>
+</body>
+</html>
